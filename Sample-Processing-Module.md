@@ -1,4 +1,4 @@
-Although the name is rather ambiguous, the XQUERY-MODULE is used only by the PROCESS-TASK. Typically, it's used to transform data or generate a report. Below is an example of an XQUERY-MODULE that generates a report.
+Although the name is rather ambiguous, the [XQUERY-MODULE property is used only by the PROCESS-TASK](https://github.com/marklogic/corb2/wiki/CORB-Stages#process). Typically, it's used to transform data or generate a report. Below is an example of an XQUERY-MODULE that generates a report.
 
     xquery version "1.0-ml";
     import module namespace l-app-policy = "http://www.marklogic.com/ps/lib/l-app-policy" 
