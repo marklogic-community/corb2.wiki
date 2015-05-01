@@ -15,3 +15,10 @@ Another major use of CORB is to perform bulk data transforms. Documents can be m
 While CORB is a Java program, it uses XQuery scripts to perform the data selection and/or data transformation. All of the selection and transformation is performed via XQuery modules which need to be customized for the specific task at hand.   
 
 Specific use cases and their implementations will be provided on subsequent wikis.
+
+# Further Reading
+Read about... 
+
+- [CORB Stages](https://github.com/marklogic/corb2/wiki/CORB-Stages)
+- [Addition Properties](https://github.com/marklogic/corb2/wiki/Other-Properties)
+- [Encryption](https://github.com/marklogic/corb2/wiki/Encryption)
