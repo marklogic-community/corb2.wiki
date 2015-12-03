@@ -11,7 +11,7 @@ The following generates a report:
     declare namespace b = "http://base.persistence.base.organization.gov";
     declare variable $URI as xs:string external;  (: The value for this variable is passed in by CORB :)
 
-    let $doc := fn:doc($uri)
+    let $doc := fn:doc($URI)
     let $origAppId := $doc/p:financialPlanPolicy/p:originatingFinancialPlanIdentifier/text()
     let $version := $doc/p:financialPlanPolicy/b:versionInformation/pb:versionNumber/text()  
     let $ptn := $doc/p:financialPlanPolicy/p:policyTrackingNumber/text()
@@ -40,35 +40,34 @@ The following generates a report:
 
 The following adds a node to certain documents:
 
-  xquery version "1.0-ml";
-
-  import module namespace audit = "http://ffx.ffe.gov/lib/util/audit" at "/lib/util/audit/audit.xqy";
+    xquery version "1.0-ml";
+    import module namespace audit = "http://ffx.ffe.gov/lib/util/audit" at "/lib/util/audit/audit.xqy";
  
-  declare namespace p = "http://persistence.organization.gov";
-  declare variable $URI as xs:string external := "/DE/gov/ffe/InsurancePlanPolicy/1151837.xml";
-  declare variable $DEBUG := fn:true();
-  declare variable $collectionName := "FFM3453_MissingSingleRelationships";
+    declare namespace p = "http://persistence.organization.gov";
+    declare variable $URI as xs:string external := "/DE/gov/ffe/InsurancePlanPolicy/1151837.xml";
+    declare variable $DEBUG := fn:true();
+    declare variable $collectionName := "FFM3453_MissingSingleRelationships";
 
-  let $candidatePolicy := fn:doc($URI)/p:insurancePlanPolicy
-  let $subscriber := $candidatePolicy/p:coveredInsuredMember[fn:matches(./p:subscriberIndicator, "true")]
-  let $count := fn:count($subscriber)
-  return 
-    if ($count eq 1) then
-      let $insertionPoint :=
-        if (fn:exists($subscriber/p:identifingTobaccoUseType)) then
-          $subscriber/p:identifingTobaccoUseType
-        else
-          $subscriber/p:subscriberIndicator
-      let $selfReferenceBlock :=
-        element p:definingMemberAssocationTypeToSubscriber {
-          element pb:referenceTypeCode { 1 },
-          element pb:referenceTypeName { "ApplicationMemberAssociationReasonType" }
-        }
-      return
-        if ($DEBUG) then
-          ("ADD", $insertionPoint, $selfReferenceBlock)
-        else (
-          xdmp:node-insert-after( $insertionPoint, $selfReferenceBlock ),
-          audit:audit($collectionName, $URI, $audit:CHANGE-TYPE-ADD, $insertionPoint, $selfReferenceBlock)
-        )
-    else ()
+    let $candidatePolicy := fn:doc($URI)/p:insurancePlanPolicy
+    let $subscriber := $candidatePolicy/p:coveredInsuredMember[fn:matches(./p:subscriberIndicator, "true")]
+    let $count := fn:count($subscriber)
+    return 
+      if ($count eq 1) then
+        let $insertionPoint :=
+          if (fn:exists($subscriber/p:identifingTobaccoUseType)) then
+            $subscriber/p:identifingTobaccoUseType
+          else
+            $subscriber/p:subscriberIndicator
+        let $selfReferenceBlock :=
+          element p:definingMemberAssocationTypeToSubscriber {
+            element pb:referenceTypeCode { 1 },
+            element pb:referenceTypeName { "ApplicationMemberAssociationReasonType" }
+          }
+        return
+          if ($DEBUG) then
+            ("ADD", $insertionPoint, $selfReferenceBlock)
+          else (
+            xdmp:node-insert-after( $insertionPoint, $selfReferenceBlock ),
+            audit:audit($collectionName, $URI, $audit:CHANGE-TYPE-ADD, $insertionPoint, $selfReferenceBlock)
+          )
+      else ()
