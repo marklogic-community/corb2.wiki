@@ -1,4 +1,6 @@
-Although the name is rather ambiguous, the [XQUERY-MODULE property is used only by the PROCESS-TASK](https://github.com/marklogic/corb2/wiki/CORB-Stages#process). Typically, it's used to transform data or generate a report. Below is an example of an XQUERY-MODULE that generates a report.
+The XQUERY-MODULE, or PROCESS-MODULE as of Corb 2.2.0, is the property name used to designate the XQuery or JavaScript used by the [PROCESS-TASK](https://github.com/marklogic/corb2/wiki/CORB-Stages#process). Typical tasks performed by the PROCESS-MODULE are to transform data or generate a report. Below is an example of each task using XQuery.
+
+The following generates a report:
 
     xquery version "1.0-ml";
     import module namespace l-app-policy = "http://www.marklogic.com/ps/lib/l-app-policy" 
@@ -34,3 +36,39 @@ Although the name is rather ambiguous, the [XQUERY-MODULE property is used only 
       if ($recordedFinancialAdviseUsage eq "1" and $missingDate) then 
         fn:concat( $origAppId, ",", $ptn) 
       else ()
+
+
+The following adds a node to certain documents:
+
+  xquery version "1.0-ml";
+
+  import module namespace audit = "http://ffx.ffe.gov/lib/util/audit" at "/lib/util/audit/audit.xqy";
+ 
+  declare namespace p = "http://persistence.organization.gov";
+  declare variable $URI as xs:string external := "/DE/gov/ffe/InsurancePlanPolicy/1151837.xml";
+  declare variable $DEBUG := fn:true();
+  declare variable $collectionName := "FFM3453_MissingSingleRelationships";
+
+  let $candidatePolicy := fn:doc($URI)/p:insurancePlanPolicy
+  let $subscriber := $candidatePolicy/p:coveredInsuredMember[fn:matches(./p:subscriberIndicator, "true")]
+  let $count := fn:count($subscriber)
+  return 
+    if ($count eq 1) then
+      let $insertionPoint :=
+        if (fn:exists($subscriber/p:identifingTobaccoUseType)) then
+          $subscriber/p:identifingTobaccoUseType
+        else
+          $subscriber/p:subscriberIndicator
+      let $selfReferenceBlock :=
+        element p:definingMemberAssocationTypeToSubscriber {
+          element pb:referenceTypeCode { 1 },
+          element pb:referenceTypeName { "ApplicationMemberAssociationReasonType" }
+        }
+      return
+        if ($DEBUG) then
+          ("ADD", $insertionPoint, $selfReferenceBlock)
+        else (
+          xdmp:node-insert-after( $insertionPoint, $selfReferenceBlock ),
+          audit:audit($collectionName, $URI, $audit:CHANGE-TYPE-ADD, $insertionPoint, $selfReferenceBlock)
+        )
+    else ()
