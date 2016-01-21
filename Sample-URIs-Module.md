@@ -22,4 +22,5 @@ To provide the reader an idea of what a URIS-MODULE may look like the following 
           ))
         )
       )
-    return (fn:count($uris), $uris)  (: This is the format required by CORB for a URIS-MODULE return :)
+    (: This is the format required by CORB for a URIS-MODULE return :)
+    return (fn:count($uris), $uris)
