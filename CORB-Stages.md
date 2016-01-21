@@ -49,7 +49,7 @@ Properties that can be used to configure the PRE-BATCH task are as follows:
 
 ## PROCESS
 
-The PROCESS task is the workhorse of CORB. Here, the list of documents selected from the URIS task is iterated over one at a time passing the document URI or other string to the transform XQuery module. The URI is passed to the transform module as an external variable and therefore must be declared in the transform as: 
+The PROCESS task is the workhorse of CORB. Here, the list of documents selected from the URIS task is iterated over one at a time passing the document URI or other string to the transform XQuery or JavaScript module. The URI is passed to the transform module as an external variable and therefore must be declared in the transform as: 
 
     declare variable $URI as xs:string external; 
 
@@ -59,7 +59,7 @@ The transform module is typically used to either transform data or return values
 
 Properties that can be used to configure the TRANSFORM task are as follows:
 
-- XQUERY-MODULE=/path/to/transform.xqy
+- PROCESS-MODULE=/path/to/transform.xqy
 - THREAD-COUNT=16
 - PROCESS-TASK=com.marklogic.developer.corb.ExportBatchToFileTask
 
