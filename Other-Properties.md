@@ -33,12 +33,12 @@ Sometimes it's desirable to pass in values to an XQuery script. For instance, if
 
 To pass a collection name to the PROCESS task use:
 
-- XQUERY-MODULE.collectionName=nameOfCollectionToUse
+- PROCESS-MODULE.collectionName=nameOfCollectionToUse
 
 This feature is available for the following modules: 
 
 - URIS-MODULE
-- XQUERY-MODULE
+- PROCESS-MODULE
 - PRE-BATCH-MODULE
 - POST-BATCH-MODULE
 - INIT-MODULE
