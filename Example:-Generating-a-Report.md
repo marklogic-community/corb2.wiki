@@ -1,11 +1,12 @@
 Throughout the remaining examples we will use the properties file approach to configuring CORB. It's a clean way to illustrate the difference between which properties you should use for different use cases. Executing CORB using a properties file is the same regardless of what properties it contains. For all remaining examples, CORB can be kicked off using the following command:
 
-    java –cp "marklogic-corb-2.1.0.jar: marklogic-xcc-6.0.2.jar" –DOPTIONS-FILE=corb.properties \
+    java –cp "marklogic-corb-2.1.0.jar: marklogic-xcc-6.0.2.jar" \
+      –DOPTIONS-FILE=corb.properties \
       com.marklogic.developer.corb.Manager
 
 Getting back to the task at hand, to generate a report that is written to the file system will require the use of more properties. But while we're at it, let's put some headers and footers in the report so in addition to the values given in the first example we’ll add:
 
-- Name of [TRANSFORM MODULE](https://github.com/marklogic/corb2/wiki/Sample-Processing-Module): generate-report.xqy
+- Name of [PROCESS MODULE](https://github.com/marklogic/corb2/wiki/Sample-Processing-Module): generate-report.xqy
 - Report file name: CORB_Report
 - Report file location: /data/MarkLogic/Uploads/
 - Report headers: ApplicationId, PolicyId, Cost
@@ -17,7 +18,7 @@ We'll use the same selector module as the previous example to determine which do
 
     XCC-CONNECTION-URI= xcc://ffe-user:ffe-user$pwd@localhost:9500/FFE
     URIS-MODULE= get-uris.xqy 
-    XQUERY-MODULE= generate-report.xqy 
+    PROCESS-MODULE= generate-report.xqy 
     THREAD-COUNT=8 
     MODULES-DATABASE=FFE-Modules
     PROCESS-TASK=com.marklogic.developer.corb.ExportBatchToFileTask
@@ -43,9 +44,9 @@ The corb.properties file must be updated as follows:
 
     XCC-CONNECTION-URI=xcc://ffe-user:ffe-user$pwd@localhost:9500/FFE
     URIS-MODULE=get-uris.xqy|ADHOC
-    XQUERY-MODULE=generate-report.xqy|ADHOC 
-    XQUERY-MODULE.startDate=20150301
-    XQUERY-MODULE.endDate=20150323
+    PROCESS-MODULE=generate-report.xqy|ADHOC 
+    PROCESS-MODULE.startDate=20150301
+    PROCESS-MODULE.endDate=20150323
     THREAD-COUNT=8 
     MODULES-DATABASE=FFE-Modules
     PROCESS-TASK=com.marklogic.developer.corb.ExportBatchToFileTask
@@ -64,12 +65,12 @@ To update a node, using XQuery for the selector and passing collection name to t
 
     XCC-CONNECTION-URI=ljjlj3k4l234ll234lk23j4jl2jll33k44;l23k44j3l42j34    <=encrypted string
     URIS-MODULE=get-uris.xqy 
-    XQUERY-MODULE=update-node.xqy 
+    PROCESS-MODULE=update-node.xqy 
     THREAD-COUNT=8 
     MODULES-DATABASE=FFE-Modules
     DECRYPTER=com.marklogic.developer.corb.PrivateKeyDecrypter
     PRIVATE-KEY-FILE=/path/to/private.key
-    XQUERY-MODULE.collectionName=updatedDocumentsCollectionName
+    PROCESS-MODULE.collectionName=updatedDocumentsCollectionName
   
 ### To Generate a Report Using Encryption Supported by the CORB JasyptDecrypter Class 
 
@@ -81,7 +82,7 @@ In this example, we'll use the JasyptDecrypter class to decrypt a password encry
     XCC-PORT=8090
     XCC-DBNAME=FFE
     URIS-FILE=uris.csv
-    XQUERY-MODULE=generate-report.xqy
+    PROCESS-MODULE=generate-report.xqy
     THREAD-COUNT=8
     MODULES-DATABASE=FFE-Modules
     PROCESS-TASK=com.marklogic.developer.corb.ExportBatchToFileTask
