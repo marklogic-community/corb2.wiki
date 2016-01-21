@@ -16,7 +16,7 @@ There can be up to 16 arguments parsed by the main method in the `java.com.markl
 
 1. XCC-CONNECTION-URI
 2. COLLECTION-NAME
-3. XQUERY-MODULE
+3. PROCESS-MODULE
 4. THREAD-COUNT
 5. URIS-MODULE
 6. MODULE-ROOT
@@ -46,7 +46,7 @@ To use virtual machine property designators, '-D', for the same scenario you wou
 
     java –cp "marklogic-corb-2.1.0.jar: marklogic-xcc-6.0.2.jar" \
       -DXCC-CONNECTION-URI= xcc://ffe-user:ffe-user$pwd@localhost:9500/FFE \
-      -DURIS-MODULE= get-uris.xqy –DXQUERY-MODULE= update-node.xqy \
+      -DURIS-MODULE= get-uris.xqy –DPROCESS-MODULE= update-node.xqy \
       –DTHREAD-COUNT=8 \
       -DMODULES-DATABASE=FFE-Modules com.marklogic.developer.corb.Manager
 
@@ -55,7 +55,7 @@ Here, all the properties will be put into a file called corb.properties which mu
 
     XCC-CONNECTION-URI= xcc://ffe-user:ffe-user$pwd@localhost:9500/FFE
     URIS-MODULE= get-uris.xqy 
-    XQUERY-MODULE= update-node.xqy 
+    PROCESS-MODULE= update-node.xqy 
     THREAD-COUNT=8 
     MODULES-DATABASE=FFE-Modules
 
