@@ -1,4 +1,4 @@
-While CoRB has many options and is extensible even further, there are two typical uses for CoRB: manipulating data, and generating a report
+While CoRB has many options and is extensible even further, there are two typical uses for CoRB: manipulating data, and generating a report.
 
 As mentioned previously, properties can be set directly on the command line using main method argument positioning, using the `–D` commandline switch to set a system property for each CoRB property, or by using `–DOPTION-FILES` to specify a properties file. If the same option is provided in multiple places, the order of precedence goes from class arguments down to system properties, and finally what’s in the properties file. The reason for the different options stems from the desire to support backward compatibility.
 
