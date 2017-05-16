@@ -1,6 +1,6 @@
-JavaScript modules are supported with Marklogic 8 or greater and can be used in place of an XQuery module. However, if returning multiple values (ex: [URIS-MODULE](..#URIS-MODULE)), values must be returned as a [ValueIterator](https://docs.marklogic.com/js/ValueIterator). MarkLogic JavaScript API has helper functions to convert Arrays into ValueIterator ([`xdmp.arrayValues()`](https://docs.marklogic.com/xdmp.arrayValues)) and inserting values into another ValueIterator ([`fn.insertBefore()`](https://docs.marklogic.com/fn.insertBefore)).
+JavaScript modules are supported with Marklogic 8 or greater and can be used in place of an XQuery module. However, if returning multiple values (ex: [URIS-MODULE](..#URIS-MODULE)), values must be returned as a [ValueIterator](https://docs.marklogic.com/js/ValueIterator). MarkLogic JavaScript API has helper functions to convert Arrays into ValueIterator: [`xdmp.arrayValues()`](https://docs.marklogic.com/xdmp.arrayValues) and inserting values into another ValueIterator: [`fn.insertBefore()`](https://docs.marklogic.com/fn.insertBefore).
 
-JavaScript module must have an .sjs file extension when deployed to Modules database. However, adhoc JavaScript modules support both .sjs or .js file extensions.
+JavaScript modules must have an .sjs file extension when deployed to a Modules database. However, [adhoc](adhoc modules) JavaScript modules support both .sjs and .js file extensions.
 
 For example, a simple **URIS-MODULE** may look like this:
 ```
