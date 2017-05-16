@@ -3,11 +3,11 @@
 Under the hood, CORB is batch process tool. Documents are selected, put into a 'batch' and then processed. CORB has a total of five tasks (stages) that provide hooks for the user to customize CORB to perform the necessary work. It is not required to configure all five stages to use CORB but they are available if a more complex job demands them. 
 
 The five CORB stages are: 
-1. **INIT**
-1. **URIS**
-1. **PRE-BATCH**
-1. **PROCESS** 
-1. **POST-BATCH** 
+1. [**INIT**](#init)
+1. [**URIS**](#uris)
+1. [**PRE-BATCH**](#pre-batch)
+1. [**PROCESS**](#process)
+1. [**POST-BATCH**](#post-batch) 
 
 Often, it's only necessary to configure the **URIS** task to select the documents included in the batch and then the **PROCESS** task to do the actual work.
 
