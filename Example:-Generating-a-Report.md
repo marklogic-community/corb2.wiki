@@ -6,7 +6,7 @@ Throughout the remaining examples we will use the properties file approach to co
 
 Getting back to the task at hand, to generate a report that is written to the file system will require the use of more properties. But while we're at it, let's put some headers and footers in the report so in addition to the values given in the first example we’ll add:
 
-- Name of [PROCESS MODULE](Sample-Processing-Module): generate-report.xqy
+- Name of [PROCESS MODULE](Sample-Process-Module): generate-report.xqy
 - Report file name: CORB_Report
 - Report file location: /data/MarkLogic/Uploads/
 - Report headers: ApplicationId, PolicyId, Cost
