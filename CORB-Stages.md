@@ -36,7 +36,7 @@ Properties used to configure the URIS task are as follows:
 - URIS-FILE=name/And/Path/Of/Input/File/For/URIS
 - COLLECTION-NAME=nameOfCollectionThatCanBeUsedInAQuery
 
-If using an XQuery module, it must either be loaded into the database and available at the URI specified or the module name can be appended with the string "|ADHOC" and available on the classpath for loading into memory. An ad-hoc query is not loaded into the database and will be discarded from memory after use. For further information see the Cross-Task Properties section.
+If using an XQuery or JavaScript module, it must either be loaded into the database and available at the URI specified, or the module name can be appended with the string "|ADHOC" and available on the classpath for loading into memory. [[Adhoc modules]] are not loaded into the database and will be discarded from memory after use.
 
 ## PRE-BATCH
 
@@ -58,15 +58,15 @@ Properties that can be used to configure the PRE-BATCH task are as follows:
 
 ## PROCESS
 
-The PROCESS task is the workhorse of CORB. Here, the list of documents selected from the URIS task is iterated over one at a time passing the document URI or other string to the transform XQuery or JavaScript module. The URI is passed to the transform module as an external variable and therefore must be declared in the transform as: 
+The **PROCESS** task is the workhorse of CORB. Here, the list of documents selected from the [**URIS**](#uris) task is iterated over one at a time passing the document URI or other string to the transform XQuery or JavaScript module. The URI is passed to the transform module as an external variable and therefore must be declared in the transform as: 
 
     declare variable $URI as xs:string external; 
 
 The **PROCESS** task can be multi-threaded. To specify more than one thread, use the property **THREAD-COUNT** to split the documents amongst the threads. 
 
-The transform module is typically used to either transform data or return values for use in a report. If returning multiple values for a report they are typically separated by using a comma. Often when transforming data it's desirable to assign the updated document to a new collection.  
+The transform module is typically used to either transform data or return values for use in a report. If returning multiple values for a report they are typically returned as a comma separated value string, but could also be formatted as XML or JSON. Often when transforming data it's desirable to assign the updated document to a new collection, in order to identify which documents have been modified by the CORB job.
 
-Properties that can be used to configure the TRANSFORM task are as follows:
+Properties that can be used to configure the **PROCESS** task are as follows:
 
 - PROCESS-MODULE=/path/to/transform.xqy
 - THREAD-COUNT=16
