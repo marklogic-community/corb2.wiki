@@ -2,15 +2,16 @@ JavaScript modules are supported with Marklogic 8 or greater and can be used in 
 
 JavaScript module must have an .sjs file extension when deployed to Modules database. However, adhoc JavaScript modules support both .sjs or .js file extensions.
 
-For example, a simple URIS-MODULE may look like this:
+For example, a simple **URIS-MODULE** may look like this:
 ```
 var uris = cts.uris()
 fn.insertBefore(uris,0,fn.count(uris))
 ```
 
-To return URIS\_BATCH\_REF, we can do the following:
+To return **URIS\_BATCH\_REF**, we can do the following:
 ```
-fn.insertBefore(fn.insertBefore(uris,0,fn.count(uris)),0,"batch\-ref")
+var uris = cts.uris()
+fn.insertBefore(fn.insertBefore(uris,0,fn.count(uris)),0,"batch-ref")
 ```
 
 > Note: Do not use single quotes within (adhoc) JavaScript modules. If you must use a single quote, escape it with a quote (ex: ''text'')
