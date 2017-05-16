@@ -1,4 +1,4 @@
-While CoRB has many options and is extensible even further, there are two typical uses for CoRB: manipulating data, and generating a report.
+While CORB has many options and is extensible even further, there are two typical uses for CORB: manipulating data, and generating a report.
 
 As mentioned previously, the properties for CORB options can be set several ways:
 - directly on the command line using main method argument positioning
