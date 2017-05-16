@@ -1,4 +1,4 @@
-To provide the reader an idea of what a URIS-MODULE may look like the following sample is provided:
+To provide the reader an idea of what a **URIS-MODULE** may look like the following sample is provided:
 
     declare namespace pb = "http://persistence.base.organization.gov";
     declare namespace p = "http://persistence.ffe.organization.gov";
