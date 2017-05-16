@@ -1,4 +1,4 @@
-The XQUERY-MODULE, or PROCESS-MODULE as of Corb 2.2.0, is the property name used to designate the XQuery or JavaScript used by the [PROCESS-TASK](https://github.com/marklogic/corb2/wiki/CORB-Stages#process). Typical tasks performed by the PROCESS-MODULE are to transform data or generate a report. Below is an example of each task using XQuery.
+The **PROCESS-MODULE** is the property name used to designate the XQuery or JavaScript module used by the [PROCESS-TASK](CORB-Stages#process). Typical tasks performed by the **PROCESS-MODULE** are to transform data or generate a report. Below is an example of each task using XQuery.
 
 The following generates a report:
 
@@ -9,6 +9,7 @@ The following generates a report:
     declare namespace pb = "http://persistence.base.organization.gov";
     declare namespace p = "http://persistence.ffe.organization.gov";
     declare namespace b = "http://base.persistence.base.organization.gov";
+
     declare variable $URI as xs:string external;  (: The value for this variable is passed in by CORB :)
 
     let $doc := fn:doc($URI)
@@ -44,7 +45,9 @@ The following adds a node to certain documents:
     import module namespace audit = "http://ffx.ffe.gov/lib/util/audit" at "/lib/util/audit/audit.xqy";
  
     declare namespace p = "http://persistence.organization.gov";
+
     declare variable $URI as xs:string external := "/DE/gov/ffe/InsurancePlanPolicy/1151837.xml";
+
     declare variable $DEBUG := fn:true();
     declare variable $collectionName := "FFM3453_MissingSingleRelationships";
 
