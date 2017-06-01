@@ -40,7 +40,7 @@ Assume the following document is in a database under the URI /document/corbnewwo
     PROCESS-TASK=com.marklogic.developer.corb.ExportBatchToFileTask
     EXPORT-FILE-NAME=HelloWorldReport.csv
     PRE-BATCH-TASK=com.marklogic.developer.corb.PreBatchUpdateFileTask
-    EXPORT-FILE-TOPCONTENT=Title,Author,URI
+    EXPORT-FILE-TOP-CONTENT=Title,Author,URI
 
 #### Command Line Syntax:  script.sh
 
