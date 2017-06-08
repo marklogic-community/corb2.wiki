@@ -15,9 +15,11 @@ The following sections will detail the differences between using CORB’s `Priva
 
 As mentioned, Java Crypt, RSA keys and ssh-keygen are all supported using the `PrivateKeyDecrypter` class. Once encryption has been accomplished, the following properties need to be added to the CORB property file:
 
-- `DECRYPTER=com.marklogic.develop.rb.PrivateKeyDecrypter`
-- `PRIVATE-KEY-FILE=/path/on/classpath/to/privateKey.key`
-- `PRIVATE-KEY-ALGORITHM=`(optional, the default value is RSA for `PrivateKeyDecrypter`)
+```properties
+DECRYPTER=com.marklogic.develop.rb.PrivateKeyDecrypter
+PRIVATE-KEY-FILE=/path/on/classpath/to/privateKey.key
+PRIVATE-KEY-ALGORITHM=(optional, the default value is RSA for PrivateKeyDecrypter)
+```
 
 The steps for using each to generate keys and encrypt are as follows:
 
@@ -50,6 +52,8 @@ With the properties file and Jasypt distribution on the classpath, encryption ca
 
 `>jasypt-1.9.2/bin/encrypt.sh input="uri or password" password="passphraseForJasyptToUse " algorithm="algorithm"` (ex: PBEWithMD5AndTripleDES or PBEWithMD5AndDES)
 
-CORB can then be configured to consume Jasypt encryption by setting the following property:
+CORB can then be configured to consume [Jasypt](http://www.jasypt.org/) encryption by setting the following property:
 
-- `DECRYPTER=com.marklogic.developer.corb.JasyptDecrypter`
+```properties
+DECRYPTER=com.marklogic.developer.corb.JasyptDecrypter
+```
