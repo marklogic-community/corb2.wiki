@@ -10,56 +10,65 @@ To tackle this task, you'll need the jar for CORB, you'll need MarkLogic's XCC c
 
 Assume the following document is in a database under the URI /document/corbnewworld.xml
 
-    <document>
-      <title>It's a CORB New World</title>
-      <author>Corbyn Corbado</author>
-      <synopsis>Like many bands, CORB has struggled for years in relative obscurity before finally having the overnight success that it is now experiencing.  This book serves to aid CORB in finally saying Hello World where have you been all my life?</synopsis>
-    </document>   
+```xml
+<document>
+  <title>It's a CORB New World</title>
+  <author>Corbyn Corbado</author>
+  <synopsis>Like many bands, CORB has struggled for years in relative obscurity before finally having the overnight success that it is now experiencing.  This book serves to aid CORB in finally saying Hello World where have you been all my life?</synopsis>
+</document>   
+```
 
 #### Selector:  selector.xqy
 
-    let $uris := cts:uris((),(),cts:word-query("Hello World"))
-
-    return (fn:count($uris),$uris)
+```xquery
+let $uris := cts:uris((),(),cts:word-query("Hello World"))
+return (fn:count($uris),$uris)
+```
 
 #### Transform:  transform.xqy
+```xquery
+declare variable $URI as xs:string external;
 
-    declare variable $URI as xs:string external;
-
-    let $document := fn:doc($URI)/document
-    let $author := $doc/author/text()
-    let $title := $doc/title/text()
+let $document := fn:doc($URI)/document
+let $author := $doc/author/text()
+let $title := $doc/title/text()
    
-    return fn:string-join(($title,$author,$URI),",")
+return fn:string-join(($title,$author,$URI),",")
+```
 
 #### Properties:  my.properties
 
-    THREAD-COUNT=8
-    URIS-MODULE=selector.xqy|ADHOC
-    PROCESS-MODULE=transform.xqy|ADHOC
-    PROCESS-TASK=com.marklogic.developer.corb.ExportBatchToFileTask
-    EXPORT-FILE-NAME=HelloWorldReport.csv
-    PRE-BATCH-TASK=com.marklogic.developer.corb.PreBatchUpdateFileTask
-    EXPORT-FILE-TOP-CONTENT=Title,Author,URI
+```properties
+THREAD-COUNT=8
+URIS-MODULE=selector.xqy|ADHOC
+PROCESS-MODULE=transform.xqy|ADHOC
+PROCESS-TASK=com.marklogic.developer.corb.ExportBatchToFileTask
+EXPORT-FILE-NAME=HelloWorldReport.csv
+PRE-BATCH-TASK=com.marklogic.developer.corb.PreBatchUpdateFileTask
+EXPORT-FILE-TOP-CONTENT=Title,Author,URI
+```
 
 #### Command Line Syntax:  script.sh
 
 Assume there is a database called FFE set up on a MarkLogic instance running locally with user/password of admin/admin and a MarkLogic XDBC server listening on port 9000. 
 
-    LIB=/path/to/where/your/jars/are/located
+```
+LIB=/path/to/where/your/jars/are/located
 
-    java -cp "$LIB/marklogic-xcc-6.0.2.jar:$LIB/corb2.jar" \
+java -cp "$LIB/marklogic-xcc-6.0.2.jar:$LIB/corb2.jar" \
      -DOPTIONS-FILE=my.properties \
      com.marklogic.developer.corb.Manager \
      xcc://admin:admin@localhost:9000/FFE 
+```
 
 #### Results
 
 Executing the shell script should produce a file called HelloWorldReport.csv in the same directory as the script.  Opening the file should reveal the following two lines of text:
 
-    Title,Author,URI
-    It's a CORB New World,Corbyn Corbado,/document/corbnewworld.xml
-
+```txt
+Title,Author,URI
+It's a CORB New World,Corbyn Corbado,/document/corbnewworld.xml
+```
     
 
 
