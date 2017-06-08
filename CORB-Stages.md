@@ -23,7 +23,9 @@ Once CORB is executed from the command line, INIT is the first task to be called
 ## URIS
 The primary starting point for a CORB job is with the URIS task. The URIS task specifies the documents to be used by the Transform task. Document URIs can be pulled from an input file or by an XQuery module. If using an XQuery module, often called a Selector, values must be returned in a specific format:  `([optionalArbitraryString],totalCountOfURIs, (sequenceOfURIs))`. If an optional arbitrary string is returned from the Selector it can be accessed by XQuery modules in the **PRE-BATCH**, **PROCESS** or **POST-BATCH** tasks by declaring an external variable called **URIS_BATCH_REF**, which will then be populated when the module is called, for example: 
 
-    declare variable $URIS_BATCH_REF as xs:string external;
+```xquery
+declare variable $URIS_BATCH_REF as xs:string external;
+```
 
 Using **URIS_BATCH_REF** can be useful for dynamically creating an export file name.  For more information on using the arbitrary string as a file name see the next section on **[PRE-BATCH](#PRE-BATCH)**.
 
@@ -32,9 +34,11 @@ If using a data input file for the Selector, instead of an XQuery module, indivi
 It should be noted that although the typical use case is for either the input file or module to provide URIS it is not required that they be actual URIS. Instead, they can be lines of strings which contain URIS and/or additional information that may be necessary for the transform module to do its work. CORB will read the entire line of data and send it to the [**PROCESS**](#process) task one at a time until all lines have been read. Therefore, it's the responsibility of the **PROCESS** task's transform module to parse the line intelligently and capture the embedded information. This is particularly useful when needing more than one piece of information to perform a transform on a document or using it to generate a report.  
 
 Properties used to configure the URIS task are as follows:
-- URIS-MODULE=uri/for/selector.xqy
-- URIS-FILE=name/And/Path/Of/Input/File/For/URIS
-- COLLECTION-NAME=nameOfCollectionThatCanBeUsedInAQuery
+```properties
+URIS-MODULE=uri/for/selector.xqy
+URIS-FILE=name/And/Path/Of/Input/File/For/URIS
+COLLECTION-NAME=nameOfCollectionThatCanBeUsedInAQuery
+```
 
 If using an XQuery or JavaScript module, it must either be loaded into the database and available at the URI specified, or the module name can be appended with the string "|ADHOC" and available on the classpath for loading into memory. [[Adhoc modules]] are not loaded into the database and will be discarded from memory after use.
 
@@ -50,17 +54,21 @@ A possible use case for using a **PRE-BATCH-MODULE** without a task would be if 
 
 Properties that can be used to configure the PRE-BATCH task are as follows:
 
-- PRE-BATCH-MODULE=uri/for/prebatch.xqy
-- PRE-BATCH-TASK=com.marklogic.developer.PreBatchUpdateFileTask
-- EXPORT-FILE-NAME=nameOfFileWhichWillContainTheReport.txt
-- EXPORT-FILE-DIR=path/Of/Directory/ExportFileName/Resides/In/If/Not/ProvidedInName
-- EXPORT-FILE-TOP-CONTENT=name of column1, name of column2, name of column3, etc.
+```properties
+PRE-BATCH-MODULE=uri/for/prebatch.xqy
+PRE-BATCH-TASK=com.marklogic.developer.PreBatchUpdateFileTask
+EXPORT-FILE-NAME=nameOfFileWhichWillContainTheReport.txt
+EXPORT-FILE-DIR=path/Of/Directory/ExportFileName/Resides/In/If/Not/ProvidedInName
+EXPORT-FILE-TOP-CONTENT=name of column1, name of column2, name of column3, etc.
+```
 
 ## PROCESS
 
 The **PROCESS** task is the workhorse of CORB. Here, the list of documents selected from the [**URIS**](#uris) task is iterated over one at a time passing the document URI or other string to the transform XQuery or JavaScript module. The URI is passed to the transform module as an external variable and therefore must be declared in the transform as: 
 
-    declare variable $URI as xs:string external; 
+```xquery
+declare variable $URI as xs:string external; 
+```
 
 The **PROCESS** task can be multi-threaded. To specify more than one thread, use the property **THREAD-COUNT** to split the documents amongst the threads. 
 
@@ -68,17 +76,20 @@ The transform module is typically used to either transform data or return values
 
 Properties that can be used to configure the **PROCESS** task are as follows:
 
-- PROCESS-MODULE=/path/to/transform.xqy
-- THREAD-COUNT=16
-- PROCESS-TASK=com.marklogic.developer.corb.ExportBatchToFileTask
+```properties
+PROCESS-MODULE=/path/to/transform.xqy
+THREAD-COUNT=16
+PROCESS-TASK=com.marklogic.developer.corb.ExportBatchToFileTask
+```
 
 ## POST-BATCH
 
 Once the Transform task has completed the Post-Batch task is called next. Post-batch task can be used to perform a cleanup task, call a query or write footers to a batch report. If a **POST-BATCH-MODULE** is specified, then the ready-made Java task `PostBatchUpdateFileTask` will write the module's comma separated return value to the file, **EXPORT-FILE-NAME**, assuming it has been specified. This would be the approach to take for writing dynamic footers. Alternatively, static footers can be set using the property **EXPORT-FILE-BOTTOM-CONTENT**. With **EXPORT-FILE-BOTTOM-CONTENT**, the comma separated values it contains will also be written to **EXPORT-FILE-NAME**. Finally, if **EXPORT_FILE_AS_ZIP** is set to true `PostBatchUpdateFileTask` will zip the contents of **EXPORT-FILE-NAME**. In all these cases, it is `PostBatchUpdateFileTask` that takes either the dynamic or static values and writes them to file and perhaps ultimately zips it.
 
 Properties that can be used to configure the **POST-BATCH** task are as follows:
-
-- POST-BATCH-MODULE=/path/to/postBatch.xqy
-- POST-BATCH-TASK=com.marklogic.developer.corb.PostBatchUpdateFileTask
-- EXPORT-FILE-BOTTOM-CONTENT=footerName1,footerName2,footerName3
-- EXPORT_FILE_AS_ZIP=true
+```properties
+POST-BATCH-MODULE=/path/to/postBatch.xqy
+POST-BATCH-TASK=com.marklogic.developer.corb.PostBatchUpdateFileTask
+EXPORT-FILE-BOTTOM-CONTENT=footerName1,footerName2,footerName3
+EXPORT_FILE_AS_ZIP=true
+```
