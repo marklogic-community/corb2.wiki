@@ -15,7 +15,9 @@ As mentioned, the database connection information is contained in properties. It
 
 Prior to CORB 2.1.0, if an XQuery module was going to be used it had to be preloaded into the database at the URI specified by the **PRE-BATCH**, **PROCESS** or **POST-BATCH** module property. Now it is no longer necessary to load the modules to the database. Instead they can be read from a file or [INLINE ADHOC module](Adhoc-Modules#inline-adhoc-modules) into memory and then discarded when the task is complete. To make use of this 'ad hoc' functionality simply append the string "|ADHOC" onto the end of the URI for the module and ensure the file is on the Java classpath. For example:
 
-    POST-BATCH-MODULE=/path/to/postBatch.xqy|ADHOC
+```properties
+POST-BATCH-MODULE=/path/to/postBatch.xqy|ADHOC
+```
 
 If using a database to store the modules, use the following property to specify which database the modules reside in:
 
@@ -23,20 +25,25 @@ If using a database to store the modules, use the following property to specify 
 
 If the URIs for modules are long, it may be desirable to use a property to set a base path for the URIs to avoid repeating the same base path for each module. If so use:
 
-    MODULE-ROOT=/some/really/long/base/path/
-    URIS-MODULE=uris.xqy
-    PROCESS-MODULE=process.xqy
+```properties
+MODULE-ROOT=/some/really/long/base/path/
+URIS-MODULE=uris.xqy
+PROCESS-MODULE=process.xqy
+```
 
 # Custom Properties
 Sometimes it's desirable to pass in values to an XQuery script. For instance, if a search needs to be performed over a range of dates but the range may change in the future it would be best to put the dates in a properties file so that they could be changed easily. With CORB 2.1.0, all modules support the use of custom properties. To use a custom property, it must be prepended with the Task name and declared as an external variable in the XQuery. For instance, to pass in start date and end date values to the URIS Task module with external variables named `$startDate` and $endDate` use:
 
-    URIS-MODULE.startDate=20150317
-    URIS-MODULE.endDate=20150331
+```properties
+URIS-MODULE.startDate=20150317
+URIS-MODULE.endDate=20150331
+```
 
 To pass a collection name to the PROCESS task use:
 
-    PROCESS-MODULE.collectionName=nameOfCollectionToUse
-
+```properties
+PROCESS-MODULE.collectionName=nameOfCollectionToUse
+```
 Custom properties are supported for the following modules: 
 
 - URIS-MODULE
