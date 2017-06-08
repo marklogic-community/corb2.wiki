@@ -4,10 +4,10 @@ Any property specified with prefix (with '.') **INIT-MODULE**, **URIS-MODULE**, 
 
 #### Custom input examples:
 ```properties
-    #Expects an external string variable  maxLimit in URIS-MODULE XQuery or global variable for JavaScript.  
-    URIS-MODULE.maxLimit=1000
-    #Expects an external string variable startDate in PROCESS-MODULE XQuery or global variable for JavaScript.  
-    PROCESS-MODULE.startDate=2015-01-01
+#Expects an external string variable  maxLimit in URIS-MODULE XQuery or global variable for JavaScript.  
+URIS-MODULE.maxLimit=1000
+#Expects an external string variable startDate in PROCESS-MODULE XQuery or global variable for JavaScript.  
+PROCESS-MODULE.startDate=2015-01-01
 ```
 
 Alternatively, **URIS-MODULE** can pass custom inputs to **PRE-BATCH-MODULE**, **PROCESS-MODULE**, **POST-BATCH-MODULE** by returning one or more of the property values in above format before the count the of URIs. 
