@@ -48,7 +48,7 @@ The steps to use Jasypt for key generation and encryption requires that the Jasy
 - `jasypt.algorithm=PBEWithMD5AndTripleDES` (or PBEWithMD5AndDES)
 - `jasypt.password=passphraseForJasyptToUse`
 
-With the properties file and Jasypt distribution on the classpath, encryption can now be accomplished using the following command:
+With the properties file and [Jasypt](http://www.jasypt.org/) distribution on the classpath, encryption can now be accomplished using the following command:
 
 `>jasypt-1.9.2/bin/encrypt.sh input="uri or password" password="passphraseForJasyptToUse " algorithm="algorithm"` (ex: PBEWithMD5AndTripleDES or PBEWithMD5AndDES)
 
