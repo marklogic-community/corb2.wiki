@@ -11,4 +11,6 @@ Appending `|ADHOC` to the name or path of a XQuery module (with .xqy extension) 
 It is also possible to set a module option with inline code blocks, rather than a file path. This can be done by prepending either `INLINE-XQUERY|` or `INLINE-JAVASCRIPT|` to the option value, followed by the XQuery or JavaScript code to execute. Inline code blocks are executed as [ad-hoc](https://docs.marklogic.com/javadoc/xcc/com/marklogic/xcc/AdhocQuery.html) modules and are not uploaded to the Modules database. The `|ADHOC` suffix is optional for inline code blocks.
 
 ##### Inline Adhoc Example:
-* `URIS-MODULE=INLINE-XQUERY|xquery version '1.0-ml'; let $uris := cts:uris('', ('document'), cts:collection-query('foo')) return (count($uris), $uris)`
+```xquery
+URIS-MODULE=INLINE-XQUERY|xquery version '1.0-ml'; let $uris := cts:uris('', ('document'), cts:collection-query('foo')) return (count($uris), $uris)`
+```
