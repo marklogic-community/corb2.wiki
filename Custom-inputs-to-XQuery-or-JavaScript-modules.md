@@ -4,7 +4,7 @@ Any property specified with prefix (with '.') **INIT-MODULE**, **URIS-MODULE**, 
 
 #### Custom input examples:
 ```properties
-#Expects an external string variable  maxLimit in URIS-MODULE XQuery or global variable for JavaScript.  
+#Expects an external string variable maxLimit in URIS-MODULE XQuery or global variable for JavaScript.  
 URIS-MODULE.maxLimit=1000
 #Expects an external string variable startDate in PROCESS-MODULE XQuery or global variable for JavaScript.  
 PROCESS-MODULE.startDate=2015-01-01
