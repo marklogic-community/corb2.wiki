@@ -62,7 +62,7 @@ java -cp pathToXCC.jar:pathToCORB.jar:pathToJasypt.jar
         com.marklogic.developer.corb.ModuleExecutor
 ```
 Where myJob.properties has:
-```
+```properties
 MODULES-DATABASE=My-Modules
 DECRYPTER=com.marklogic.developer.corb.JasyptDecrypter
 PROCESS-MODULE=/test/HelloWorld.xqy
