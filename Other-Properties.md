@@ -32,7 +32,7 @@ PROCESS-MODULE=process.xqy
 ```
 
 # Custom Properties
-Sometimes it's desirable to pass in values to an XQuery script. For instance, if a search needs to be performed over a range of dates but the range may change in the future it would be best to put the dates in a properties file so that they could be changed easily. With CORB 2.1.0, all modules support the use of custom properties. To use a custom property, it must be prepended with the Task name and declared as an external variable in the XQuery. For instance, to pass in start date and end date values to the URIS Task module with external variables named `$startDate` and $endDate` use:
+Sometimes it's desirable to pass in values to an XQuery script. For instance, if a search needs to be performed over a range of dates but the range may change in the future it would be best to put the dates in a properties file so that they could be changed easily. Since CORB 2.1.0, all modules support the use of custom properties. To use a custom property, it must be prepended with the Task name and declared as an external variable in the XQuery. For instance, to pass in start date and end date values to the URIS Task module with external variables named `$startDate` and $endDate` use:
 
 ```properties
 URIS-MODULE.startDate=20150317
