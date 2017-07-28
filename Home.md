@@ -1,6 +1,6 @@
 # What is CORB?
 
-CORB is a Java tool designed for bulk content-reprocessing of documents stored in MarkLogic. In a nutshell, CORB works off a list of documents in a database and performs operations against those documents. CORB operations can include generating a report across all documents, manipulating the individual documents or a combination thereof.  CORB stands for COntent Reprocessing in Bulk and is a multi-threaded workhorse tool at your disposal.
+CORB is a Java tool designed for bulk content-reprocessing of documents stored in MarkLogic. In a nutshell, CORB works off a list of documents in a database and performs operations against those documents. CORB operations can include generating a report across all documents, manipulating the individual documents or a combination thereof. **CORB** stands for **CO**ntent **R**eprocessing in **B**ulk and is a multi-threaded workhorse tool at your disposal.
 
 CORB was originally developed by Michael Blakeley and submitted to the Open Source Community (OSC). [CORB 1.0](http://github.com/marklogic/corb) provided basic functionality for selecting documents and using multiple threads to apply an XQuery or JavaScript module against them. In 2014, CORB2 was released by Bhagat Bandlamudi to the OSC. CORB2 extends CORB by adding considerable new functionality. This wiki is written to aid users of CORB2 but will refer to it in general by using the term ‘CORB’. 
 
