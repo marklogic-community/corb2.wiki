@@ -6,7 +6,7 @@ When transforming a document there is no output report. It's a straightforward p
 - Database IP address: localhost
 - Database port: 9500
 - Modules database: FFE-Modules
-- Name of URIS module: get-uris.xqy
+- Name of [URIS module](https://github.com/marklogic-community/corb2/wiki/Sample-URIS-Module): get-uris.xqy
 - Name of [PROCESS MODULE](https://github.com/marklogic-community/corb2/wiki/Sample-Process-Module): update-node.xqy
 - Number of threads to use: 8
 
