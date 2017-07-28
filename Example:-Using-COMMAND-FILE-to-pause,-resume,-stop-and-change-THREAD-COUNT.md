@@ -10,7 +10,10 @@ PROCESS-MODULE=transform.xqy|ADHOC
 COMMAND-FILE=/tmp/command.properties
 ```
 
-If a CORB job is run with the **COMMAND-FILE** option configured, CORB will monitor that properties file for changes at a (configurable) interval. Whenever the **COMMAND-FILE** is changed, CORB will load the properties and update. If a **COMMAND** property is specified with any of the values: PAUSE, RESUME, or STOP then the job will change state. If a **THEAD-COUNT** property is specified, then the CORB job thread pool will grow or shrink to match the value specified.
+The **COMMAND-FILE** does not have to exist when the CORB job is initially started. However, when a CORB job is run with the **COMMAND-FILE** option configured, CORB will monitor the configured path and monitor for changes to that properties file for changes at a (configurable) interval. Whenever the **COMMAND-FILE** is created or changed, CORB will load the properties in that file and update either the running state based upon the **COMMAND** value and/or the **THREAD-COUNT**. 
+
+- If a **COMMAND** property is specified with any of the values: PAUSE, RESUME, or STOP then the job will change state. 
+- If a **THEAD-COUNT** property is specified, then the CORB job thread pool will grow or shrink to match the value specified.
 
 If a job is running with the options specified above and a user wants to pause the execution of the CORB job, a user would need to create(or update) a properties file:
 
