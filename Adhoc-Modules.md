@@ -12,5 +12,5 @@ It is also possible to set a module option with inline code blocks, rather than 
 
 ##### Inline Adhoc Example:
 ```xquery
-URIS-MODULE=INLINE-XQUERY|let $uris := cts:uris('',('document'),cts:collection-query('foo')) return (count($uris),$uris)
+URIS-MODULE=INLINE-XQUERY|let $uris := cts:uris('',(),cts:collection-query('foo')) return (count($uris),$uris)
 ```
