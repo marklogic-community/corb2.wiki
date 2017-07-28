@@ -30,8 +30,8 @@ return (fn:count($uris),$uris)
 declare variable $URI as xs:string external;
 
 let $document := fn:doc($URI)/document
-let $author := $doc/author/text()
-let $title := $doc/title/text()
+let $author := $document/author/string()
+let $title := $document/title/string()
    
 return fn:string-join(($title,$author,$URI),",")
 ```
