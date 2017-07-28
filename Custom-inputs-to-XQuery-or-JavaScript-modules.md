@@ -23,6 +23,6 @@ If the **URIS-MODULE** needs the **[[URIS_BATCH_REF]]** property set as well, it
 let $batchref-filename := sem:uuid-string() || ".csv"
 let $uris := cts:uris()
 return 
-  ("PROCESS-MODULE.foo=bar","POST-BATCH-MODULE.alpha=10",$batchref-filename,fn:count($uris),$uris)
+("PROCESS-MODULE.foo=bar","POST-BATCH-MODULE.alpha=10",$batchref-filename,fn:count($uris),$uris)
 ```
 
