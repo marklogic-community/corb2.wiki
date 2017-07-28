@@ -18,6 +18,7 @@ COMMAND-FILE=/tmp/command.properties
 If a job is running with the options specified above and a user wants to pause the execution of the CORB job, a user would need to create(or update) a properties file at `/tmp/command.properties`:
 
 ```properties
+#allowable commands: PAUSE, RESUME, STOP
 COMMAND=PAUSE
 ```
 After saving the `/tmp/command.properties` file with the content above, the CORB job will pause execution.
@@ -25,6 +26,7 @@ After saving the `/tmp/command.properties` file with the content above, the CORB
 A user might then decide they want to lower the **THREAD-COUNT** in order to minimize the impact on the MarkLogic database. They would update the **COMMAND-FILE** and add the **THREAD-COUNT** property with a lower value, and change the **COMMAND** from PAUSE to RESUME:
 
 ```properties
+#allowable commands: PAUSE, RESUME, STOP
 COMMAND=RESUME
 THREAD-COUNT=5
 ```
