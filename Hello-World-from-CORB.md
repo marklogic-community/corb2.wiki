@@ -61,6 +61,8 @@ java -cp "$LIB/marklogic-xcc-6.0.2.jar:$LIB/corb2.jar" \
      xcc://admin:admin@localhost:9000/FFE 
 ```
 
+> Note: On a Windows system, use `;` instead of `:` as a delimiter for the jars in the classpath. i.e. `java -cp "$LIB/marklogic-xcc-6.0.2.jar;$LIB/corb2.jar" `
+
 #### Results
 
 Executing the shell script should produce a file called HelloWorldReport.csv in the same directory as the script.  Opening the file should reveal the following two lines of text:
