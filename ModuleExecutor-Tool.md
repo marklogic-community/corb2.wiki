@@ -1,13 +1,13 @@
-Sometimes, a two or more staged CORB job with both a selector and transform isn't necessary to get the job done. Sometimes, only a single query needs to be executed and the output captured to file.  Maybe even to execute only a single query with no output captured?  In these cases, the ModuleExecutor Tool can be used to quickly and efficiently execute your XQuery or JavaScript files.
+Sometimes, a two or more staged CoRB job with both a selector and transform isn't necessary to get the job done. Sometimes, only a single query needs to be executed and the output captured to file.  Maybe even to execute only a single query with no output captured?  In these cases, the ModuleExecutor Tool can be used to quickly and efficiently execute your XQuery or JavaScript files.
 
-Like CORB, with version 8 (or higher) of the MarkLogic XCC Connection JAR in your classpath, the ModuleExecutor Tool can run JavaScript queries against a MarkLogic 8 (or later) server.  
+Like CoRB, with version 8 (or higher) of the MarkLogic XCC Connection JAR in your classpath, the ModuleExecutor Tool can run JavaScript queries against a MarkLogic 8 (or later) server.  
 
-So how does the ModuleExecutor Tool differ from CORB?  The key differences are:
+So how does the ModuleExecutor Tool differ from CoRB?  The key differences are:
 
-+ There is only one stage in the process so it can only run one query unlike CORB which is multi staged (init, pre-batch, uri-module, process-module, post-batch)
++ There is only one stage in the process so it can only run one query unlike CoRB which is multi staged (init, pre-batch, uri-module, process-module, post-batch)
 + It is a single threaded application
 
-That's it.  Doesn't seem like a lot but it actually limits its functionality significantly.  So what does the ModuleExecutor Tool have in common with CORB?  Quite a bit:
+That's it.  Doesn't seem like a lot but it actually limits its functionality significantly.  So what does the ModuleExecutor Tool have in common with CoRB?  Quite a bit:
 
 + Runs either XQuery or Javascript
 + Supports encryption of passwords using Jasypt
@@ -21,9 +21,9 @@ That's it.  Doesn't seem like a lot but it actually limits its functionality sig
   - a combination of any of these
 
 ### So how do you use it?   
-For convenience, it can be configured using the same techniques as CORB provides and using the same parameter names. The big difference is that there are far fewer parameters needed and there is a different class used for its execution (`com.marklogic.developer.corb.ModuleExecutor`).
+For convenience, it can be configured using the same techniques as CoRB provides and using the same parameter names. The big difference is that there are far fewer parameters needed and there is a different class used for its execution (`com.marklogic.developer.corb.ModuleExecutor`).
 
-The following parameters are supported and can be used in the same ways as described above for CORB:
+The following parameters are supported and can be used in the same ways as described above for CoRB:
 
 + **PROCESS-MODULE**
 + **PROCESS-MODULE**.*customVariableNameExample*
