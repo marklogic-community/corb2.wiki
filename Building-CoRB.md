@@ -1,4 +1,4 @@
-You can build CORB in the same way as any Gradle project:
+You can build CoRB in the same way as any Gradle project:
 
 1. Clone the corb2 repository on your machine:
 
