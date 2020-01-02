@@ -1,12 +1,12 @@
-There are a variety of ways to execute a CORB job.
+There are a variety of ways to execute a CoRB job.
 
-The entry point is the main method in the `com.marklogic.developer.corb.Manager` class. CORB requires the MarkLogic XCC JAR on the classpath (preferably the version that corresponds to the MarkLogic server version), which can be downloaded from https://developer.marklogic.com/products/xcc.
+The entry point is the main method in the `com.marklogic.developer.corb.Manager` class. CoRB requires the MarkLogic XCC JAR on the classpath (preferably the version that corresponds to the MarkLogic server version), which can be downloaded from https://developer.marklogic.com/products/xcc.
 
 ### Running CoRB as a gradle task 
 [ml-gradle](https://github.com/marklogic-community/ml-gradle) has a [CorbTask](https://github.com/marklogic-community/ml-gradle/blob/master/src/main/groovy/com/marklogic/gradle/task/CorbTask.groovy) that facilitates executing CoRB as a Gradle task. Refer to https://github.com/marklogic-community/ml-gradle/wiki/Corb-and-Gradle for an overview and specific instructions for configuring and executing CoRB as a gradle task.
 
 ## Configuring Options
-CORB needs options specified through one or more of the following mechanisms:
+CoRB needs options specified through one or more of the following mechanisms:
 
 1. command-line parameters
 2. Java system properties ex: `-DXCC-CONNECTION-URI=xcc://user:password@localhost:8202`
@@ -16,7 +16,7 @@ If specified in more than one place, a command line parameter takes precedence o
 
 > Note: Any or all of the properties can be specified as Java system properties or key value pairs in properties file.
 
-> Note: CORB exit codes `0` - successful, `0` - nothing to process (ref: EXIT-CODE-NO-URIS), `1` - initialization or connection error and `2` - execution error
+> Note: CoRB exit codes `0` - successful, `0` - nothing to process (ref: EXIT-CODE-NO-URIS), `1` - initialization or connection error and `2` - execution error
 
 > Note: CoRB now supports [Logging Job Metrics](METRICS.md) back to the MarkLogic database log and/or as document in the database.
 
