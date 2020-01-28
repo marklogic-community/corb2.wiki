@@ -15,3 +15,10 @@ fn.insertBefore(fn.insertBefore(uris,0,fn.count(uris)),0,"batch-ref")
 ```
 
 > Note: Do not use single quotes within (adhoc) JavaScript modules. If you must use a single quote, escape it with a quote (ex: ''text'')
+
+For the **PROCESS-MODULE**, declare a global variable named `URI`:
+
+```javascript
+var URI;
+"The URI is: " + URI
+```
