@@ -4,13 +4,13 @@ JavaScript modules must have an .sjs file extension when deployed to a Modules d
 
 For example, a simple **URIS-MODULE** may look like this:
 ```javascript
-var uris = cts.uris()
+let uris = cts.uris()
 fn.insertBefore(uris,0,fn.count(uris))
 ```
 
 To return **URIS\_BATCH\_REF**, we can do the following:
 ```javascript
-var uris = cts.uris()
+let uris = cts.uris()
 fn.insertBefore(fn.insertBefore(uris,0,fn.count(uris)),0,"batch-ref")
 ```
 
@@ -19,6 +19,6 @@ fn.insertBefore(fn.insertBefore(uris,0,fn.count(uris)),0,"batch-ref")
 For the **PROCESS-MODULE**, declare a global variable named `URI`:
 
 ```javascript
-var URI;
+let URI;
 "The URI is: " + URI
 ```
