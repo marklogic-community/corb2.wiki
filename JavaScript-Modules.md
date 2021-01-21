@@ -19,6 +19,6 @@ fn.insertBefore(fn.insertBefore(uris,0,fn.count(uris)),0,"batch-ref");
 For the **PROCESS-MODULE**, declare a global variable named `URI`:
 
 ```javascript
-let URI;
+var URI;
 "The URI is: " + URI;
 ```
