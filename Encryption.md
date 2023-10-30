@@ -25,8 +25,8 @@ The steps for using each to generate keys and encrypt are as follows:
 
 ### Java Crypt
 
-- `java -cp marklogic-corb-2.3.2.jar com.marklogic.developer.corb.PrivateKeyDecrypter gen-keys /path/to/private.key /path/to/public.key RSA 1024` (Note: if not specified, default algorithm: RSA, default key-length: 1024) 
-- `java -cp marklogic-corb-2.3.2.jar com.marklogic.developer.corb.PrivateKeyDecrypter encrypt /path/to/public.key clearText RSA` (Note: if not specified, default algorithm: RSA)
+- `java -cp marklogic-xcc-11.1.0.jar:marklogic-corb-2.5.5.jar com.marklogic.developer.corb.PrivateKeyDecrypter gen-keys /path/to/private.key /path/to/public.key RSA 1024` (Note: if not specified, default algorithm: RSA, default key-length: 1024) 
+- `java -cp marklogic-xcc-11.1.0.jar:marklogic-corb-2.5.5.jar com.marklogic.developer.corb.PrivateKeyDecrypter encrypt /path/to/public.key clearText RSA` (Note: if not specified, default algorithm: RSA)
 
 ### RSA Keys
 
