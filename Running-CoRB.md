@@ -24,7 +24,7 @@ If specified in more than one place, a command line parameter takes precedence o
 ## Usage Examples
 #### Usage 1 - Command line options:
 ```
-java -server -cp .:marklogic-xcc-8.0.5.jar:marklogic-corb-2.4.5.jar
+java -server -cp .:marklogic-xcc-11.1.0.jar:marklogic-corb-2.5.6.jar
         com.marklogic.developer.corb.Manager
         XCC-CONNECTION-URI
         [COLLECTION-NAME] [PROCESS-MODULE] [THREAD-COUNT] [URIS-MODULE] [MODULE-ROOT]
@@ -35,8 +35,8 @@ java -server -cp .:marklogic-xcc-8.0.5.jar:marklogic-corb-2.4.5.jar
 
 #### Usage 2 - Java system properties specifying options:
 ```
-java -server -cp .:marklogic-xcc-10.0.2.jar:marklogic-corb-2.4.6.jar
-        -DXCC-CONNECTION-URI=xcc://user:password@host:port/[ database ]
+java -server -cp .:marklogic-xcc-11.1.0.jar:marklogic-corb-2.5.6.jar
+        -DXCC-CONNECTION-URI=xcc://user:password@host:port/[database]
         -DPROCESS-MODULE=module-name.xqy -DTHREAD-COUNT=10
         -DURIS-MODULE=get-uris.xqy
         -DPOST-BATCH-PROCESS-MODULE=post-batch.xqy
@@ -46,14 +46,14 @@ java -server -cp .:marklogic-xcc-10.0.2.jar:marklogic-corb-2.4.6.jar
 
 #### Usage 3 - Properties file specifying options:
 ```
-java -server -cp .:marklogic-xcc-10.0.2.jar:marklogic-corb-2.4.6.jar
+java -server -cp .:marklogic-xcc-11.1.0.jar:marklogic-corb-2.5.6.jar
         -DOPTIONS-FILE=job.properties com.marklogic.developer.corb.Manager
 ```
 > looks for job.properties file in classpath
 
 #### Usage 4 - Combination of properties file with java system properties and command line options:
 ```
-java -server -cp .:marklogic-xcc-10.0.2.jar:marklogic-corb-2.4.6.jar
+java -server -cp .:marklogic-xcc-11.1.0.jar:marklogic-corb-2.5.6.jar
         -DOPTIONS-FILE=job.properties -DTHREAD-COUNT=10
         com.marklogic.developer.corb.Manager XCC-CONNECTION-URI
 ```
